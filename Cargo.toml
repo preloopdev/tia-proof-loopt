@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "vendor/preloop-gha-expressions",
+    "vendor/preloop-gha-lint",
+    "vendor/preloop-gha-authoring",
+    "vendor/preloop-gha-sec",
+    "crates/preloop-gha-schema",
+    "crates/loopt-sdkgen",
+    "sdk/rust",
+]
+
+[package]
+name = "loopt"
+version = "0.1.2"
+edition = "2021"
+license = "MIT"
+description = "Author GitHub Actions workflows in any language -- TypeScript, Python, Go, and Rust ship built in -- and generate standard workflow YAML from them."
+repository = "https://github.com/preloopdev/loopt"
+readme = "README.md"
+keywords = ["github-actions", "ci", "workflow", "yaml", "codegen"]
+categories = ["development-tools", "command-line-utilities"]
+
+[lib]
+name = "loopt"
+path = "src/lib.rs"
+
+[[bin]]
+name = "loopt"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+preloop-gha-lint = { version = "0.1.0", path = "vendor/preloop-gha-lint" }
+preloop-gha-authoring = { version = "0.1.0", path = "vendor/preloop-gha-authoring" }
+preloop-gha-sec = { version = "0.1.0", path = "vendor/preloop-gha-sec" }
