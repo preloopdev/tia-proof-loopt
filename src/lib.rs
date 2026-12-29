@@ -9,6 +9,7 @@
 //!
 //! This crate is split into a library (this file) and a thin `src/main.rs`
 //! binary so the pieces below are independently testable from `tests/`.
+//! Import and generation share the path-safety and manifest machinery here.
 
 /// GitHub Actions metadata, pins and generated bindings.
 pub mod actions;
