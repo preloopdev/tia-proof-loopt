@@ -107,6 +107,12 @@ pub fn require_under(root: &Path, prefix: &str, path: &Path) -> Result<()> {
     }
     Ok(())
 }
+/// Return whether `path` is one of Loopt's own generated trees
+/// (`.loopt/workflows` source or `.github/workflows` YAML).
+pub fn is_generated_path(path: &Path) -> bool {
+    path.starts_with(".loopt/workflows") || path.starts_with(".github/workflows")
+}
+
 /// Return whether `path` names GitHub's conventional action metadata file.
 ///
 /// Action metadata is identified by its filename, not by a fixed parent
