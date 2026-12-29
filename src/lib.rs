@@ -32,7 +32,7 @@ pub mod lint;
 pub mod lock;
 /// `.loopt/manifest.json`: the durable source/output map.
 pub mod manifest;
-/// Path safety and atomic-write helpers.
+/// Path safety and atomic-write helpers shared by import and generation.
 pub mod paths;
 /// The `loopt plugin <language>` process protocol.
 pub mod plugin;
