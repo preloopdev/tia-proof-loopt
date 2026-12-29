@@ -115,7 +115,7 @@ pub fn require_under(root: &Path, prefix: &str, path: &Path) -> Result<()> {
 pub fn is_action_path(path: &Path) -> bool {
     matches!(
         path.file_name().and_then(|name| name.to_str()),
-        Some("action.yml") | Some("action.yaml")
+        Some("action.yml")
     )
 }
 
