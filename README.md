@@ -2,8 +2,7 @@
 
 Write GitHub Actions workflows in any language. TypeScript, Python, Go, and
 Rust ship as first-party languages, and custom languages plug in through the
-plugin protocol. Loopt generates standard `.github/workflows/*.yml` from that
-source, and can import existing workflow YAML into editable code.
+plugin protocol. Loopt generates standard `.github/workflows/*.yml` from that source, and can import existing workflow YAML into editable code, so the generated YAML stays readable and editable by hand.
 
 Generated workflow files start with:
 
