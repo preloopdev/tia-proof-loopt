@@ -99,6 +99,7 @@ pub const SDK_DIR: &str = ".loopt/sdk";
 
 /// Confirm root-relative `path` stays under `root/prefix`, e.g.
 /// `.loopt/workflows` or `.github/workflows`.
+/// Require `path`, joined under `root`, to stay under `root/prefix`.
 pub fn require_under(root: &Path, prefix: &str, path: &Path) -> Result<()> {
     let boundary = root.join(prefix);
     let joined = root.join(path);
