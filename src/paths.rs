@@ -113,10 +113,10 @@ pub fn require_under(root: &Path, prefix: &str, path: &Path) -> Result<()> {
 /// directory: repository-local actions may live at the repository root,
 /// under `.github/actions/<name>`, or another in-repository directory.
 pub fn is_action_path(path: &Path) -> bool {
-    matches!(
-        path.file_name().and_then(|name| name.to_str()),
-        Some("action.yml") | Some("action.yaml")
-    )
+    if let Some(name) = path.file_name().and_then(|name| name.to_str()) {
+        return name == "action.yml" || name == "action.yaml";
+    }
+    false
 }
 
 /// Require an action output to use an action metadata filename.
